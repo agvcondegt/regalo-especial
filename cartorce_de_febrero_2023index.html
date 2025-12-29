@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Mensaje Especial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Contenedor estilo tarjeta moderna */
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #4a4a4a;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Botón Estilizado */
+        .btn-enter {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 82, 82, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .btn-enter:hover {
+            background: #ff1744;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 23, 68, 0.4);
+        }
+
+        .btn-enter:active {
+            transform: translateY(0);
+        }
+
+        /* Mensaje Final */
+        #mensaje-amor {
+            display: none;
+            margin-top: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #d81b60;
+            font-style: italic;
+            animation: fadeInScale 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Decoración de corazones pequeños */
+        .heart-icon {
+            color: #ff5252;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        /* Animación de entrada */
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Clase para ocultar el botón suavemente */
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <span class="heart-icon">❤</span>
+        <h1 id="titulo">He reservado este espacio para ti</h1>
+        
+        <button class="btn-enter" onclick="revelar()" id="btn">Ingresar</button>
+        
+        <div id="mensaje-amor">Te amo</div>
+    </div>
+
+    <script>
+        function revelar() {
+            const btn = document.getElementById('btn');
+            const titulo = document.getElementById('titulo');
+            const mensaje = document.getElementById('mensaje-amor');
+            const card = document.getElementById('mainCard');
+
+            // Efectos de transición
+            btn.style.display = 'none';
+            titulo.style.opacity = '0';
+            
+            setTimeout(() => {
+                titulo.innerText = "Simplemente quería decirte...";
+                titulo.style.opacity = '1';
+                mensaje.style.display = 'block';
+                card.style.background = "rgba(255, 255, 255, 0.9)";
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
